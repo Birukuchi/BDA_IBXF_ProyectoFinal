@@ -1,0 +1,41 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "nombre_usuario",
+      "contraseña",
+      "rol",
+      "estado"
+    ],
+    "properties": {
+      "_id": {
+        "bsonType": "objectId"
+      },
+      "nombre": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "nombre_usuario": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "password_hash": {
+        "bsonType": "string",
+        "minLength": 1,
+        "description": "contraseña del usuario"
+      },
+      "rol": {
+        "bsonType": "string",
+        "enum": [
+          "administrador",
+          "recepcionista",
+          "tecnico"
+        ]
+      },
+      "estado": {
+        "bsonType": "bool",
+        "description": "true significa usuario activo y false desactivado."
+      }
+    }
+  }
+}

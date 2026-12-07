@@ -1,0 +1,89 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "folio",
+      "cliente_id",
+      "equipo_id",
+      "fecha_recibo",
+      "tipo_falla",
+      "estado_orden"
+    ],
+    "properties": {
+      "_id": {
+        "bsonType": "objectId"
+      },
+      "folio": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "cliente_id": {
+        "bsonType": "objectId"
+      },
+      "equipo_id": {
+        "bsonType": "objectId"
+      },
+      "usuario_asignado": {
+        "bsonType": [
+          "objectId",
+          "null"
+        ],
+        "description": "tecnico responsable,  puede quedar sin asignar."
+      },
+      "fecha_recibo": {
+        "bsonType": "date"
+      },
+      "tipo_falla": {
+        "bsonType": "string",
+        "minLength": 1,
+        "description": "descripcion inicial de la falla "
+      },
+      "observaciones": {
+        "bsonType": "string"
+      },
+      "estado_orden": {
+        "bsonType": "string",
+        "enum": [
+          "recibido",
+          "en_diagnostico",
+          "pendiente_autorizacion",
+          "en_reparacion",
+          "en_pruebas",
+          "listo_para_entrega",
+          "cancelado",
+          "no_reparable",
+          "entregado"
+        ]
+      },
+      "resultado_servicio": {
+        "bsonType": "string",
+        "enum": [
+          "reparado",
+          "cancelado",
+          "no_reparable"
+        ]
+      },
+      "motivo_cierre": {
+        "bsonType": "string"
+      },
+      "diagnostico": {
+        "bsonType": "object"
+      },
+      "presupuestos": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object"
+        }
+      },
+      "historial": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object"
+        }
+      },
+      "entrega": {
+        "bsonType": "object"
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "cliente_id",
+      "tipo",
+      "marca",
+      "modelo"
+    ],
+    "properties": {
+      "_id": {
+        "bsonType": "objectId"
+      },
+      "cliente_id": {
+        "bsonType": "objectId",
+        "description": "identificador del cliente del equipo."
+      },
+      "tipo": {
+        "bsonType": "string",
+        "enum": [
+          "celular",
+          "tableta",
+          "laptop",
+          "computadora",
+          "consola",
+          "teclado"
+        ],
+        "description": "el tipo debe pertenecer a la lista permitida."
+      },
+      "marca": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "modelo": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "numero_serie": {
+        "bsonType": "string"
+      },
+      "caracteristicas": {
+        "bsonType": "object",
+        "description": "caracteristicas particulares."
+      }
+    }
+  }
+}

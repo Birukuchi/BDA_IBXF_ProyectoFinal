@@ -1,0 +1,33 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "nombre",
+      "telefono",
+      "fecha_registro"
+    ],
+    "properties": {
+      "_id": {
+        "bsonType": "objectId"
+      },
+      "nombre": {
+        "bsonType": "string",
+        "minLength": 1,
+        "description": "el nombre es obligatorio"
+      },
+      "telefono": {
+        "bsonType": "string",
+        "minLength": 1,
+        "description": "el telefono es obligatorio y se guarda como texto"
+      },
+      "correo": {
+        "bsonType": "string",
+        "description": "el correo es opcional"
+      },
+      "fecha_registro": {
+        "bsonType": "date",
+        "description": " fecha de registro es obligatoria"
+      }
+    }
+  }
+}

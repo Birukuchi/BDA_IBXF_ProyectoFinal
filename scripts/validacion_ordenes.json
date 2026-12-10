@@ -1,0 +1,235 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "folio",
+      "cliente_id",
+      "equipo_id",
+      "fecha_recibo",
+      "tipo_falla",
+      "estado_orden"
+    ],
+    "properties": {
+      "_id": {
+        "bsonType": "objectId"
+      },
+      "folio": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "cliente_id": {
+        "bsonType": "objectId"
+      },
+      "equipo_id": {
+        "bsonType": "objectId"
+      },
+      "usuario_asignado": {
+        "bsonType": [
+          "objectId",
+          "null"
+        ],
+        "description": "tecnico responsable pero puede quedar sin asignar."
+      },
+      "fecha_recibo": {
+        "bsonType": "date"
+      },
+      "tipo_falla": {
+        "bsonType": "string",
+        "minLength": 1,
+        "description": "descripcion inicial de la falla "
+      },
+      "observaciones": {
+        "bsonType": "string"
+      },
+      "estado_orden": {
+        "bsonType": "string",
+        "enum": [
+          "recibido",
+          "en_diagnostico",
+          "pendiente_autorizacion",
+          "en_reparacion",
+          "en_pruebas",
+          "listo_para_entrega",
+          "cancelado",
+          "no_reparable",
+          "entregado"
+        ]
+      },
+      "resultado_servicio": {
+        "bsonType": "string",
+        "enum": [
+          "reparado",
+          "cancelado",
+          "no_reparable"
+        ]
+      },
+      "motivo_cierre": {
+        "bsonType": "string"
+      },
+      "diagnostico": {
+        "bsonType": "object",
+        "required": [
+          "descripcion_final",
+          "plan_reparacion",
+          "costo_reparacion",
+          "cat_fallas"
+        ],
+        "properties": {
+          "descripcion_final": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "plan_reparacion": {
+            "bsonType": "string"
+          },
+          "costo_reparacion": {
+            "bsonType": "double",
+            "minimum": 0
+          },
+          "cat_fallas": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "object",
+              "required": [
+                "falla_id",
+                "falla_estado",
+                "descripcion_falla"
+              ],
+              "properties": {
+                "falla_id": {
+                  "bsonType": "objectId"
+                },
+                "falla_estado": {
+                  "bsonType": "bool"
+                },
+                "descripcion_falla": {
+                  "bsonType": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "presupuestos": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object",
+          "required": [
+            "presupuesto_id",
+            "fecha_emision",
+            "refacciones",
+            "costo_servicio",
+            "total_costo"
+          ],
+          "properties": {
+            "presupuesto_id": {
+              "bsonType": "objectId"
+            },
+            "fecha_emision": {
+              "bsonType": "date"
+            },
+            "refacciones": {
+              "bsonType": "array",
+              "items": {
+                "bsonType": "object",
+                "required": [
+                  "nombre",
+                  "cantidad",
+                  "costo_unitario"
+                ],
+                "properties": {
+                  "nombre": {
+                    "bsonType": "string"
+                  },
+                  "cantidad": {
+                    "bsonType": "int",
+                    "minimum": 1
+                  },
+                  "costo_unitario": {
+                    "bsonType": "double",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "costo_servicio": {
+              "bsonType": "double",
+              "minimum": 0
+            },
+            "total_costo": {
+              "bsonType": "double",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "historial": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object",
+          "required": [
+            "fecha_historial",
+            "tipo_evento",
+            "descripcion_evento",
+            "estado",
+            "usuario_id"
+          ],
+          "properties": {
+            "evento_id": {
+              "bsonType": "objectId"
+            },
+            "fecha_historial": {
+              "bsonType": "date"
+            },
+            "tipo_evento": {
+              "bsonType": "string"
+            },
+            "descripcion_evento": {
+              "bsonType": "string"
+            },
+            "estado": {
+              "bsonType": "string",
+              "enum": [
+                "recibido",
+                "en_diagnostico",
+                "pendiente_autorizacion",
+                "en_reparacion",
+                "en_pruebas",
+                "listo_para_entrega",
+                "cancelado",
+                "no_reparable",
+                "entregado"
+              ]
+            },
+            "usuario_id": {
+              "bsonType": "objectId"
+            }
+          }
+        }
+      },
+      "entrega": {
+        "bsonType": "object",
+        "required": [
+          "entrega_fecha",
+          "entrega_tipo",
+          "informacion"
+        ],
+        "properties": {
+          "entrega_fecha": {
+            "bsonType": "date"
+          },
+          "entrega_tipo": {
+            "bsonType": "string",
+            "enum": [
+              "entrega",
+              "devolucion"
+            ]
+          },
+          "informacion": {
+            "bsonType": "string"
+          }
+        }
+      }
+    }
+  }
+}

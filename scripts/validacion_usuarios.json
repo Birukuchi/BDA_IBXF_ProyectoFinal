@@ -19,7 +19,7 @@
         "bsonType": "string",
         "minLength": 1
       },
-      "password_hash": {
+      "contraseña": {
         "bsonType": "string",
         "minLength": 1,
         "description": "contraseña del usuario"

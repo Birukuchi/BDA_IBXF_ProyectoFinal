@@ -1,9 +1,14 @@
 from pymongo import MongoClient
 from datetime import datetime, timezone
+from os import environ
 
-
-conexion = MongoClient("mongodb://127.0.0.1:27017/", serverSelectionTimeoutMS=5000)
-
+conexion = MongoClient(
+    "mongodb://127.0.0.1:27017/",
+    username = "xolo_final",
+    password = environ["contraseña_mongo"],
+    authSource = "centro_reparaciones",
+    serverSelectionTimeoutMS = 5000
+)
 conexion.admin.command("ping")
 print("Conexion creada")
 

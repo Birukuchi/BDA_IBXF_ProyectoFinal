@@ -36,3 +36,34 @@ El proyecto tiene como objetivo organizar el registro de clientes, dispositivos 
 * `data/`: datos de muestra.
 * `doc/`: documentación, diagramas y evidencias.
 
+
+## Instalación
+
+Clonar el repositorio:
+
+    git clone https://github.com/Birukuchi/BDA_IBXF_ProyectoFinal.git
+
+Acceder al directorio del proyecto:
+
+    cd BDA_IBXF_ProyectoFinal
+
+Crear y activar el entorno virtual:
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+
+Instalar las dependencias:
+
+    python -m pip install pymongo pandas streamlit
+
+
+## Configuración de MongoDB
+
+* Crear la base de datos centro_reparaciones.
+* Crear las cuatro colecciones.
+* Aplicar las reglas de validación.
+* Crear los índices correspondientes.
+* Configurar la autenticación de MongoDB.
+* Crear el usuario xolo_final con permisos de lectura y escritura sobre la base de datos.
+* Registrar al menos un usuario activo para acceder a la aplicación.
+

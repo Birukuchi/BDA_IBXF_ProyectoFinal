@@ -3,11 +3,15 @@ from pymongo.errors import DuplicateKeyError, PyMongoError
 from hashlib import scrypt
 from secrets import token_bytes
 from getpass import getpass
+from os import environ
 
 
 #Conexion con la base de datos
 conexion = MongoClient(
     "mongodb://127.0.0.1:27017/",
+    username = "xolo_final",
+    password = environ["contraseña_mongo"],
+    authSource = "centro_reparaciones",
     serverSelectionTimeoutMS = 5000
 )
 
